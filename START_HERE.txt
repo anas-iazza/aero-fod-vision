@@ -1,0 +1,24 @@
+AeroFOD Vision — Guide rapide
+
+1) Backend
+cd backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
+
+2) Frontend
+cd frontend
+npm install
+npm run dev
+
+3) Ouvrir
+http://127.0.0.1:5173
+
+4) Tester API
+http://127.0.0.1:8000/docs
+
+5) Hébergement
+- Backend : Render, Root Directory = backend
+- Frontend : Vercel, Root Directory = frontend
+- Variable Vercel : VITE_API_URL = lien Render backend
