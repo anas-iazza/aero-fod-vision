@@ -1,24 +1,40 @@
-AeroFOD Vision — Guide rapide
+AEROFOD VISION — VERSION FINALE FONCTIONNELLE + HUGGING FACE SPACES DOCKER
 
-1) Backend
-cd backend
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn main:app --reload --host 127.0.0.1 --port 8000
+Cette version est prête pour :
+- Interface frontend complète avec pages actives : dashboard, caméras, alertes, rapports, équipes, paramètres.
+1) GitHub : dépôt complet et professionnel.
+2) Hugging Face Spaces Docker : backend FastAPI + YOLO.
+3) Vercel : frontend React/Vite.
 
-2) Frontend
-cd frontend
-npm install
-npm run dev
+ORDRE RECOMMANDÉ :
 
-3) Ouvrir
-http://127.0.0.1:5173
+1. Décompresse le ZIP.
+2. Pousse le projet sur GitHub.
+3. Crée un Space Hugging Face en SDK Docker.
+4. Pousse le même projet vers le Space Hugging Face OU connecte/import le repo.
+5. Attends que l'API soit Live.
+6. Teste : https://TON_USERNAME-aerofod-vision-api.hf.space/docs
+7. Déploie le frontend sur Vercel avec Root Directory = frontend.
+8. Dans Vercel, ajoute :
+   VITE_API_URL=https://TON_USERNAME-aerofod-vision-api.hf.space
 
-4) Tester API
-http://127.0.0.1:8000/docs
+COMMANDES GITHUB :
 
-5) Hébergement
-- Backend : Render, Root Directory = backend
-- Frontend : Vercel, Root Directory = frontend
-- Variable Vercel : VITE_API_URL = lien Render backend
+git init
+git add .
+git commit -m "Initial AeroFOD Vision Hugging Face Docker release"
+git branch -M main
+git remote add origin https://github.com/anas-iazza/aero-fod-vision.git
+git push -u origin main
+
+COMMANDES HUGGING FACE SPACE :
+
+git remote add hf https://huggingface.co/spaces/TON_USERNAME/aerofod-vision-api
+git push hf main
+
+FICHIERS IMPORTANTS :
+- Dockerfile : configuration Hugging Face Spaces Docker.
+- backend/main.py : API FastAPI.
+- backend/models/best.pt : modèle YOLO déjà intégré.
+- frontend/ : interface React.
+- docs/huggingface-spaces-docker.md : guide complet.

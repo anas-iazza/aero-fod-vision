@@ -1,38 +1,50 @@
+---
+title: AeroFOD Vision API
+emoji: 🛫
+colorFrom: blue
+colorTo: cyan
+sdk: docker
+pinned: false
+license: mit
+---
+
 # AeroFOD Vision — Runway FOD Detection Platform
 
 ![AeroFOD Vision Preview](docs/interface-preview.png)
 
-**AeroFOD Vision** est une plateforme web professionnelle dédiée à la détection des objets étrangers **FOD** sur piste aéroportuaire. Le projet combine une interface React moderne, un backend FastAPI et un modèle YOLO personnalisé (`best.pt`) pour analyser des images ou vidéos de piste, détecter les objets suspects et générer une recommandation opérationnelle.
+**AeroFOD Vision** est une plateforme web professionnelle pour la détection des objets étrangers **FOD** sur piste aéroportuaire. Le projet regroupe une interface **React/Vite**, un backend **FastAPI**, un modèle **YOLO personnalisé** (`best.pt`) et une configuration **Hugging Face Spaces Docker** prête à déployer.
+
+> Version finale fonctionnelle : aucun bouton principal de navigation n’est statique. Chaque section possède une action dédiée et une page professionnelle complète.
+
 
 ---
 
-## Objectif du projet
+## Objectif
 
-Les objets étrangers présents sur une piste peuvent représenter un risque opérationnel important pour les avions, notamment lors du roulage, du décollage ou de l’atterrissage. Ce projet propose une solution de vision par ordinateur permettant de :
+Les objets étrangers présents sur les pistes représentent un risque pour les opérations aériennes. Ce projet propose une solution de vision par ordinateur permettant de :
 
 - importer une image ou une vidéo courte de piste ;
-- détecter les objets étrangers FOD avec YOLO ;
-- afficher les zones suspectes sur l’image ;
-- calculer un niveau de risque ;
-- produire une recommandation d’inspection ;
-- exporter un rapport d’analyse.
+- détecter automatiquement les objets étrangers FOD ;
+- afficher les zones suspectes avec bounding boxes ;
+- calculer un niveau de risque opérationnel ;
+- générer une recommandation d'inspection ;
+- exporter un rapport d'analyse.
 
 ---
 
-## Fonctionnalités principales
+## Fonctionnalités
 
-- Interface web professionnelle **blanc + bleu clair**.
-- Dashboard structuré : navigation, indicateurs, alertes, journal et rapport.
-- Upload image ou vidéo.
-- Détection par modèle YOLO personnalisé.
-- Modèle intégré : `backend/models/best.pt`.
-- Fallback Computer Vision si YOLO ou Ultralytics n’est pas disponible.
-- Analyse du niveau de risque : piste claire, risque modéré ou risque critique.
-- Résultat visuel avec bounding boxes.
-- Journal détaillé des détections : classe, confiance, zone, méthode, bbox.
-- Rapport texte téléchargeable.
-- Backend prêt pour Render.
-- Frontend prêt pour Vercel.
+- Interface web professionnelle **blanc + bleu clair** avec design opérationnel détaillé.
+- Dashboard complet avec navigation réellement interactive : tableau de bord, caméras, alertes, rapports, équipes et paramètres.
+- Tous les boutons de la sidebar ont un rôle : changement de page, sélection caméra, assignation équipe, résolution d’alerte, export de rapport et configuration.
+- Upload image / vidéo courte.
+- Backend FastAPI prêt pour Docker.
+- Modèle YOLO intégré : `backend/models/best.pt`.
+- Détection FOD avec confidence score, zone et criticité.
+- Fallback Computer Vision si YOLO n'est pas disponible.
+- Rapport d'analyse téléchargeable côté interface.
+- Déploiement backend prêt pour **Hugging Face Spaces Docker**.
+- Déploiement frontend prêt pour **Vercel**.
 
 ---
 
@@ -41,27 +53,34 @@ Les objets étrangers présents sur une piste peuvent représenter un risque op�
 | Partie | Technologie |
 |---|---|
 | Frontend | React + Vite |
-| Interface | CSS custom professionnel |
+| Design | CSS custom professionnel |
 | Backend | FastAPI |
 | IA / Vision | YOLOv8 / Ultralytics |
-| Image processing | OpenCV, Pillow, NumPy |
-| Déploiement frontend | Vercel |
-| Déploiement backend | Render |
+| Traitement image | OpenCV, Pillow, NumPy |
+| Backend hosting | Hugging Face Spaces Docker |
+| Frontend hosting | Vercel |
 
 ---
 
 ## Structure du projet
 
 ```text
-AeroFOD-Vision-GitHub-Ready/
+AeroFOD-Vision-Full-Functional/
+│
+├── Dockerfile                         # Hugging Face Spaces Docker
+├── .dockerignore
+├── README.md
+├── START_HERE.txt
+├── LICENSE
 │
 ├── backend/
-│   ├── main.py
+│   ├── __init__.py
+│   ├── main.py                        # API FastAPI
 │   ├── requirements.txt
 │   ├── runtime.txt
 │   ├── .env.example
 │   ├── models/
-│   │   ├── best.pt
+│   │   ├── best.pt                    # Modèle YOLO intégré
 │   │   └── README.md
 │   └── samples/
 │       └── README.md
@@ -79,16 +98,11 @@ AeroFOD-Vision-GitHub-Ready/
 │       ├── main.jsx
 │       └── styles.css
 │
-├── docs/
-│   ├── architecture.md
-│   ├── deployment.md
-│   └── interface-preview.png
-│
-├── render.yaml
-├── START_HERE.txt
-├── .gitignore
-├── LICENSE
-└── README.md
+└── docs/
+    ├── architecture.md
+    ├── deployment.md
+    ├── huggingface-spaces-docker.md
+    └── interface-preview.png
 ```
 
 ---
@@ -96,8 +110,6 @@ AeroFOD-Vision-GitHub-Ready/
 ## Lancement local
 
 ### 1. Backend FastAPI
-
-Ouvre un terminal dans le dossier principal du projet :
 
 ```bash
 cd backend
@@ -107,23 +119,21 @@ pip install -r requirements.txt
 uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Vérifie que l’API fonctionne :
+Tester l'API :
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-Tu peux aussi vérifier l’état du modèle :
+Tester le statut du modèle :
 
 ```text
 http://127.0.0.1:8000/api/status
 ```
 
----
-
 ### 2. Frontend React
 
-Ouvre un deuxième terminal :
+Dans un deuxième terminal :
 
 ```bash
 cd frontend
@@ -131,7 +141,7 @@ npm install
 npm run dev
 ```
 
-Puis ouvre :
+Ouvrir :
 
 ```text
 http://127.0.0.1:5173
@@ -139,95 +149,50 @@ http://127.0.0.1:5173
 
 ---
 
-## Configuration frontend
+## Déploiement backend — Hugging Face Spaces Docker
 
-Le frontend utilise l’URL API suivante par défaut :
+### Méthode recommandée
 
-```env
-VITE_API_URL=http://127.0.0.1:8000
-```
+1. Créer un Space sur Hugging Face.
+2. Choisir **SDK: Docker**.
+3. Choisir le hardware gratuit **CPU basic**.
+4. Pousser ce projet dans le Space.
 
-Pour modifier l’URL localement, crée un fichier `frontend/.env.local` :
-
-```env
-VITE_API_URL=http://127.0.0.1:8000
-```
-
-Pour Vercel, ajoute la variable d’environnement :
-
-```env
-VITE_API_URL=https://ton-backend-render.onrender.com
-```
-
----
-
-## Modèle YOLO
-
-Le modèle personnalisé est déjà inclus ici :
-
-```text
-backend/models/best.pt
-```
-
-Le backend sélectionne automatiquement ce modèle avant le modèle générique `yolov8n.pt`.
-
-Priorité de chargement :
-
-1. `backend/models/best.pt`
-2. `backend/models/yolov8n.pt`
-3. `yolov8n.pt` téléchargé automatiquement par Ultralytics si possible
-
-Si tu remplaces le modèle, garde le même nom :
-
-```text
-best.pt
-```
-
----
-
-## Mise en ligne sur GitHub
-
-Dans le dossier principal :
+Commandes :
 
 ```bash
 git init
 git add .
-git commit -m "Initial AeroFOD Vision release"
+git commit -m "Initial AeroFOD Vision Hugging Face Docker release"
 git branch -M main
-git remote add origin https://github.com/anas-iazza/aerofod-vision.git
-git push -u origin main
+git remote add hf https://huggingface.co/spaces/TON_USERNAME/aerofod-vision-api
+git push -u hf main
 ```
 
-Remplace l’URL du dépôt par ton vrai dépôt GitHub.
+Remplacer `TON_USERNAME` par ton identifiant Hugging Face.
 
-> Remarque : le fichier `best.pt` est inclus dans ce projet. S’il devient supérieur à environ 100 MB, utilise Git LFS.
+Quand le build est terminé, tester :
+
+```text
+https://TON_USERNAME-aerofod-vision-api.hf.space/docs
+```
+
+Le backend expose :
+
+```text
+GET  /
+GET  /health
+GET  /api/status
+POST /api/analyze
+```
+
+Guide détaillé : [`docs/huggingface-spaces-docker.md`](docs/huggingface-spaces-docker.md)
 
 ---
 
-## Déploiement du backend sur Render
+## Déploiement frontend — Vercel
 
-Créer un **Web Service** sur Render avec ces paramètres :
-
-```text
-Root Directory : backend
-Environment    : Python
-Build Command  : pip install -r requirements.txt
-Start Command  : uvicorn main:app --host 0.0.0.0 --port $PORT
-```
-
-Ou utiliser directement le fichier `render.yaml` fourni.
-
-Après déploiement, vérifie :
-
-```text
-https://ton-backend.onrender.com/docs
-```
-
----
-
-## Déploiement du frontend sur Vercel
-
-Créer un projet Vercel depuis le même dépôt GitHub :
+Dans Vercel :
 
 ```text
 Framework Preset : Vite
@@ -236,73 +201,60 @@ Build Command    : npm run build
 Output Directory : dist
 ```
 
-Ajoute cette variable d’environnement dans Vercel :
+Ajouter la variable d'environnement :
 
 ```env
-VITE_API_URL=https://ton-backend.onrender.com
+VITE_API_URL=https://TON_USERNAME-aerofod-vision-api.hf.space
 ```
 
-Puis lance le déploiement.
+Puis cliquer sur **Deploy**.
 
 ---
 
-## Résolution des problèmes fréquents
+## Modèle YOLO
 
-### Erreur `Failed to fetch`
+Le modèle personnalisé est déjà intégré ici :
 
-Causes possibles :
+```text
+backend/models/best.pt
+```
 
-- le backend FastAPI n’est pas lancé ;
-- mauvaise URL dans `VITE_API_URL` ;
-- problème CORS ;
-- backend Render endormi ou en redémarrage.
+Le backend sélectionne automatiquement :
 
-Solutions :
+1. `backend/models/best.pt`
+2. `backend/models/yolov8n.pt`
+3. `yolov8n.pt` téléchargé automatiquement par Ultralytics si nécessaire
 
-1. Ouvre `http://127.0.0.1:8000/docs` en local.
-2. Vérifie `frontend/.env.local`.
-3. Sur Vercel, vérifie `VITE_API_URL`.
-4. Sur Render, vérifie les logs.
+Pour remplacer le modèle, garde le même nom :
+
+```text
+best.pt
+```
 
 ---
 
-### Erreur `npm install` avec package-lock
-
-Ce projet ne contient volontairement pas de `package-lock.json` généré dans un environnement externe. Lance simplement :
+## Commandes GitHub
 
 ```bash
-cd frontend
-npm config set registry https://registry.npmjs.org/
-npm install
-npm run dev
+git init
+git add .
+git commit -m "Initial AeroFOD Vision release"
+git branch -M main
+git remote add origin https://github.com/anas-iazza/aero-fod-vision.git
+git push -u origin main
 ```
 
 ---
 
-### Ultralytics non installé
+## Notes importantes
 
-Dans le backend :
-
-```bash
-pip install ultralytics
-```
-
-Ou relance :
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## Auteur
-
-**IAZZA Anas**  
-Élève ingénieur en Génie Aéronautique et Technologies de l’Espace  
-Projet orienté sécurité aéronautique, vision par ordinateur et digitalisation industrielle.
+- Le build Docker peut prendre plusieurs minutes car `ultralytics` installe aussi ses dépendances IA.
+- Pour une démo gratuite, privilégie l'analyse d'images plutôt que les longues vidéos.
+- Si le frontend affiche `Failed to fetch`, vérifie que `VITE_API_URL` pointe bien vers ton Space Hugging Face.
+- Le backend autorise CORS par défaut pour faciliter la démonstration portfolio.
 
 ---
 
 ## Licence
 
-MIT License. Voir le fichier `LICENSE`.
+MIT License.
